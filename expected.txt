@@ -1,0 +1,18 @@
+period 2026-11-02 <= day < 2026-11-09
+closed=3 median_cycle_days=5
+open=3 oldest_open_days=6
+waiting=2 max_wait_days=5 blocked_dev=2
+active_links_without_recorded_wait=0
+task age_days wait_days blocked_development
+A04 6 5 DEV-01,DEV-02
+A05 3 1 -
+period 2026-11-09 <= day < 2026-11-16
+closed=6 median_cycle_days=1.5
+open=5 oldest_open_days=13
+waiting=4 max_wait_days=12 blocked_dev=3
+active_links_without_recorded_wait=0
+task age_days wait_days blocked_development
+A04 13 12 DEV-02
+A05 10 8 -
+B06 6 5 DEV-02,DEV-03
+B07 4 3 DEV-04
