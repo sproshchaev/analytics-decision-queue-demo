@@ -14,6 +14,7 @@ class Task:
     started: date
     waiting_since: Optional[date] = None
     closed: Optional[date] = None
+    request_seen: bool = False
 
 
 def read_rows(path, fields):
@@ -59,7 +60,10 @@ def tasks_at(events, cutoff):
             tasks[task_id] = Task(day)
         elif task is None or task.closed is not None:
             raise ValueError(f"{task_id}, {day}: unexpected {action}")
-        elif action == "request" and task.waiting_since is None:
+        elif action == "request":
+            if task.request_seen:
+                raise ValueError(f"{task_id}, {day}: more than one decision request")
+            task.request_seen = True
             task.waiting_since = day
         elif action == "answer" and task.waiting_since is not None:
             task.waiting_since = None
